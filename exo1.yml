@@ -1,0 +1,16 @@
+openapi: 3.0.0
+info:
+  title: Ping API
+  version: 1.0.0
+paths:
+  /ping:
+    get:
+      summary: Vérifie la disponibilité du service
+      responses:
+        '200':
+          description: Pong
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: pong

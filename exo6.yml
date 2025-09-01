@@ -1,0 +1,54 @@
+openapi: 3.0.0
+info:
+  title: UserProfile API
+  version: 1.0.0
+paths:
+  /users/{id}:
+    get:
+      summary: Obtenir un profil utilisateur
+      parameters:
+        - $ref: '#/components/parameters/id'
+      responses:
+        '200':
+          description: Profil utilisateur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+  /users:
+    post:
+      summary: Créer des utilisateurs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CreateUserProfile'
+      responses:
+        '201':
+          description: Utilisateurs créés
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserProfile'
+  /users/{id}/personalInfo:
+    put:
+      summary: Met à jour les infos personnelles
+      parameters:
+        - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonalInfo'
+      responses:
+        '200':
+          description: Infos mises à jour
+  /users/{id}/address:
+    put:
+      summary: Met à jour l’adresse
