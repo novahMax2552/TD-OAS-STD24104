@@ -1,17 +1,18 @@
-openapi: 3.0.0
+openapi: 3.0.3
 info:
-  title: Products API
+  title: API de recherche de produits
   version: 1.0.0
+
 paths:
   /products:
     get:
       summary: Recherche de produits
       parameters:
-        - $ref: '#/components/parameters/limit'
-        - $ref: '#/components/parameters/q'
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/SearchParam'
       responses:
         '200':
-          description: Liste des produits
+          description: Liste des produits trouvés
           content:
             application/json:
               schema:
@@ -19,41 +20,56 @@ paths:
                 items:
                   $ref: '#/components/schemas/Product'
               examples:
-                multiple:
+                multipleProducts:
+                  summary: Plusieurs produits trouvés
                   value:
-                    - name: "Lait"
-                      expiration_datetime: "2025-09-10T12:00:00Z"
-                      price: 2.5
-                    - name: "Pain"
-                      expiration_datetime: "2025-09-02T08:00:00Z"
-                      price: 1.2
-                empty:
+                    - name: "Yaourt nature"
+                      expiration_datetime: "2025-09-10T18:00:00Z"
+                      price: 1.99
+                    - name: "Pain complet"
+                      expiration_datetime: "2025-09-03T12:00:00Z"
+                      price: 2.50
+                emptyList:
+                  summary: Aucun produit trouvé
                   value: []
+
 components:
   parameters:
-    limit:
+    LimitParam:
       name: limit
       in: query
       required: false
       schema:
         type: integer
-      example: 10
-    q:
+        minimum: 1
+        example: 10
+      description: Nombre maximum de produits à retourner
+
+    SearchParam:
       name: q
       in: query
       required: false
       schema:
         type: string
-      example: "lait"
+        example: "pain"
+      description: Terme de recherche dans le nom du produit
+
   schemas:
     Product:
       type: object
+      required:
+        - name
+        - expiration_datetime
+        - price
       properties:
         name:
           type: string
+          example: "Yaourt nature"
         expiration_datetime:
           type: string
           format: date-time
+          example: "2025-09-10T18:00:00Z"
         price:
           type: number
           format: float
+          example: 1.99
